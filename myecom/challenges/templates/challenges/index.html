@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+    <link rel="stylesheet" href="{% static 'challenges/challenges.css' %}">
+{% endblock %}
+        {% block page_title %}
+           All my Challenges
+        {% endblock %}
+        {% block content %}
+            <section class="challenge-list">
+                {% for month in months %}
+                    <div class="challenge-item">
+                        <a href="{% url 'month-challenge' month %}">{{month | title}}</a>
+                    </div>
+                {% empty %}
+                    <p>No challenges available at the moment. Please check back later.</p>
+                {% endfor %}
+            </section>
+            {%endblock%}
+        </main>

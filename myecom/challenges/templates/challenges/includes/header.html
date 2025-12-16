@@ -1,0 +1,50 @@
+{% load static %}
+
+<header class="header">
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="{% url 'home' %}" class="logo">MyEcom</a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                {% comment %} <li><a href="{% url 'challenges:list' %}">Challenges</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                {% endif %} {% endcomment %}
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<style>
+    .header {
+        background-color: #333;
+        padding: 1rem 0;
+    }
+    .navbar {
+        width: 100%;
+    }
+    .navbar-brand a {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+    }
+    .navbar-menu {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+    }
+    .navbar-menu a {
+        color: white;
+        text-decoration: none;
+    }
+    .navbar-menu a:hover {
+        color: #ddd;
+    }
+</style>
