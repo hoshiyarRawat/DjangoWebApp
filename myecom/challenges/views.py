@@ -27,11 +27,12 @@ monthly_challanges = {
 
 def index(request):
     months = list(monthly_challanges.keys())
-    response_data = "<ul>"
-    for month in months:
-        month_path = reverse("month-challenge", args=[month])
-        response_data += f'<li><a href="{month_path}">{month.capitalize()}</a></li>'
-    response_data += "</ul>"
+    # response_data = "<ul>"
+    # for month in months:
+    #     month_path = reverse("month-challenge", args=[month])
+    #     response_data += f'<li><a href="{month_path}">{month.capitalize()}</a></li>'
+    # response_data += "</ul>"
+    response_data = render(request, "challenges/index.html", {"months": months})
     return HttpResponse(response_data)
 
 def monthly_challange_by_number(request, month):
@@ -53,6 +54,7 @@ def monthly_challange(request, month):
         print(challange_text)
         return HttpResponse(response_data)
     except:
-        return HttpResponseNotFound("This month is not supported")
+        response_data = render(request, "404.html")
+        return HttpResponseNotFound(response_data)
 
 

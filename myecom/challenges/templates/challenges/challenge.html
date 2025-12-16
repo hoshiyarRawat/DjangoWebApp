@@ -1,45 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html "%}
+{% block page_title %}
+   {{month_name}} Challenges
+{% endblock %}
+{% block content %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{month_name}} Challenges</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            color: #333;
-        }
-
-        .challenge-card {
-            background: white;
-            padding: 20px;
-            margin: 10px 0;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-    </style>
-</head>
-
-<body>
     <div class="container">
         <h1>{{month_name | title }} Challenges</h1>
         <div class="challenge-card">
             <h2>{{ month_name | title }}</h2>
-            <p>{{ challenge_text }}</p>
+             {% if challenge_text is not None %}
+                 <p>{{ challenge_text }}</p>
+             {% else %}
+            <h1>Challenge Not Found</h1>
+            <p>Sorry, we don't have a challenge for this month.</p>
+        {% endif %}
         </div>
-    </div>
-</body>
 
-</html>
+    </div>
+{% endblock %}
